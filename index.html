@@ -15,3 +15,18 @@
 <img   
 <h2>الدفع والتسليم</h2><div style="background:#161524;border:1px solid #33304d;border-radius:18px;padding:16px;line-height:2">💳 فودافون كاش: <bdi>01015215880</bdi><br>⚡ التسليم خلال 5 دقائق<br>🕛 المواعيد: من 12 ظهرًا لـ 12 بالليل<br><br><b style="font-size:1.1rem;color:#ffc53d">طريقة الشحن</b>1️⃣ حوّل المبلغ على رقم فودافون كاش<br>2️⃣ ابعت على واتساب <bdi>01015215880</bdi> سكرين شوت التحويل والـ ID بتاعك في اللعبة<br>3️⃣ استلم شحنك</div>
 <img alt="" src="https://hits.sh/anas-store.github.io.svg" style="position:absolute;width:1px;height:1px;opacity:0">
+<button type="button" onclick="copyCash(this)"
+  style="padding:12px 20px;border:0;border-radius:10px;background:#e60000;color:#fff;font:bold 16px sans-serif;cursor:pointer">
+  📋 انسخ رقم فودافون كاش
+</button>
+
+<script>
+function copyCash(btn) {
+  const number = "01015215880";
+  const old = btn.textContent;
+  navigator.clipboard.writeText(number)
+    .then(() => btn.textContent = "✅ تم نسخ الرقم")
+    .catch(() => btn.textContent = "انسخه يدوي: " + number)
+    .finally(() => setTimeout(() => btn.textContent = old, 2500));
+}
+</script>
