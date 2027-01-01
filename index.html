@@ -38,3 +38,22 @@ function copyCash(btn) {
 }
 </script>
 </body></html>
+<script>
+// حالة المتجر
+const hour = Number(new Intl.DateTimeFormat("en-US", {timeZone: "Africa/Cairo", hour: "numeric", hourCycle: "h23"}).format(new Date()));
+const open = hour >= 12;
+const state = document.createElement("div");
+state.textContent = open ? "🟢 متاح الآن لحد 12 بالليل" : "🔴 مقفول دلوقتي، بنفتح 12 الظهر";
+state.style.cssText = "margin-top:10px;font-weight:bold";
+document.querySelector("header").appendChild(state);
+
+// الأكثر طلبًا
+document.querySelector(".g").querySelectorAll("a").forEach(card => {
+  if (["60", "325"].includes(card.querySelector("b").textContent)) {
+    const badge = document.createElement("div");
+    badge.textContent = "🔥 الأكثر طلبًا";
+    badge.style.cssText = "background:#ff6a00;color:#fff;border-radius:10px;font:bold 13px Tahoma;margin-bottom:6px";
+    card.prepend(badge);
+  }
+});
+</script>
