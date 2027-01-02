@@ -58,3 +58,31 @@ document.querySelector(".g").querySelectorAll("a").forEach(card => {
   }
 });
 </script>
+<script>
+// تبويبات ببجي وفري فاير
+(() => {
+  const grids = document.querySelectorAll(".g");
+  const titles = [...grids].map(g => g.previousElementSibling);
+  const bar = document.createElement("div");
+  bar.style.cssText = "display:flex;gap:10px";
+  const buttons = ["🎯 ببجي", "💎 فري فاير"].map((name, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = name;
+    btn.style.cssText = "flex:1;padding:12px;border:1px solid #ffc53d;border-radius:12px;font:bold 16px Tahoma;cursor:pointer";
+    btn.onclick = () => show(i);
+    bar.appendChild(btn);
+    return btn;
+  });
+  titles[0].before(bar);
+
+  function show(n) {
+    grids.forEach((g, i) => {
+      g.style.display = titles[i].style.display = i === n ? "" : "none";
+      buttons[i].style.background = i === n ? "#ffc53d" : "#161524";
+      buttons[i].style.color = i === n ? "#000" : "#fff";
+    });
+  }
+  show(0);
+})();
+</script>
