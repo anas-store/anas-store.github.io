@@ -115,3 +115,16 @@ document.querySelector(".g").querySelectorAll("a").forEach(card => {
   );
 })();
 </script>
+<script>
+// أسئلة متكررة
+(() => {
+  const faq = document.createElement("div");
+  faq.innerHTML = "<h2>أسئلة متكررة</h2>" + [
+    ["محتاج الباسورد؟", "لأ، الشحن بالـ ID بس."],
+    ["أجيب الـ ID منين؟", "من صفحة البروفايل جوه اللعبة."],
+    ["الشحن بياخد قد إيه؟", "خلال 5 دقائق في مواعيد العمل."],
+    ["أدفع إزاي؟", "فودافون كاش."]
+  ].map(([q, a]) => `<details style="background:#161524;border:1px solid #33304d;border-radius:12px;padding:12px;margin-bottom:8px"><summary>${q}</summary><p style="margin-top:8px">${a}</p></details>`).join("");
+  document.querySelector(".w").before(faq);
+})();
+</script>
