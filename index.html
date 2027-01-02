@@ -86,3 +86,15 @@ document.querySelector(".g").querySelectorAll("a").forEach(card => {
   show(0);
 })();
 </script>
+<script>
+// زرار قناة الواتساب
+(() => {
+  const link = document.createElement("a");
+  link.href = "https://whatsapp.com/channel/0029VbF4Iwi47XeCkPvbTM3Y";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "📢 تابع قناتنا على واتساب للعروض";
+  link.style.cssText = "display:block;text-align:center;margin:0 0 10px;padding:14px;border-radius:14px;border:1px solid #25d366;background:#161524;color:#25d366;font-weight:bold;text-decoration:none";
+  document.querySelector("header").after(link);
+})();
+</script>
