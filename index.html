@@ -98,3 +98,20 @@ document.querySelector(".g").querySelectorAll("a").forEach(card => {
   document.querySelector("header").after(link);
 })();
 </script>
+<script>
+// الإعلان المتحرك
+(() => {
+  const box = document.createElement("div");
+  box.style.cssText = "direction:ltr;overflow:hidden;background:#ffc53d;color:#000;border-radius:12px;padding:10px 0;margin-bottom:10px;font-weight:bold";
+  const text = document.createElement("div");
+  text.dir = "rtl";
+  text.textContent = "🔥 ببجي: 60 شدة بـ70 جنيه • 325 شدة بـ270 جنيه  |  💎 فري فاير: 50 جوهرة بـ40 جنيه • 100 جوهرة بـ70 جنيه";
+  text.style.cssText = "width:max-content;white-space:nowrap";
+  box.appendChild(text);
+  document.querySelector("header").after(box);
+  text.animate(
+    [{transform: "translateX(-100%)"}, {transform: "translateX(" + box.clientWidth + "px)"}],
+    {duration: 15000, iterations: Infinity}
+  );
+})();
+</script>
