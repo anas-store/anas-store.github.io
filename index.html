@@ -109,10 +109,7 @@ document.querySelector(".g").querySelectorAll("a").forEach(card => {
   text.style.cssText = "width:max-content;white-space:nowrap";
   box.appendChild(text);
   document.querySelector("header").after(box);
-  text.animate(
-    [{transform: "translateX(-100%)"}, {transform: "translateX(" + box.clientWidth + "px)"}],
-    {duration: 10000, iterations: Infinity}
-  );
+  text.animate([{transform: "translateX(-100%)"}, {transform: "translateX(" + box.clientWidth + "px)"}], {duration: 10000, iterations: Infinity});
 })();
 </script>
 <script>
